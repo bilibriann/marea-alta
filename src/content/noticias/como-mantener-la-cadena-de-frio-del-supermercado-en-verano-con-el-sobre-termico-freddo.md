@@ -21,11 +21,11 @@ palabras_clave:
 
 Para mantener la **cadena de frío de tus compras del supermercado** en días de calor, la forma más efectiva es combinar un estuche aislante hermético con un refrigerante certificado antes de salir de casa. En **Marea Alta**, el [Sobre Térmico Freddo®](https://mareaalta-latam.com/productos/sobre-termico-freddo) —una solución patentada en Chile junto al [Gelpack Tres Osos](https://mareaalta-latam.com/productos/gelpack-tres-osos)®— crea una barrera que aísla la temperatura exterior y conserva carnes, pescados, lácteos y otros productos sensibles por horas durante todo el trayecto.
 
-### **¿Por qué es clave cuidar la cadena de frío entre la góndola y tu refrigerador?**
+## **¿Por qué es clave cuidar la cadena de frío entre la góndola y tu refrigerador?**
 
 En verano, el traslado desde el supermercado hasta el hogar o punto de entrega expone rápidamente los alimentos perecibles a cambios bruscos de temperatura. Carnes, pescados y lácteos son especialmente sensibles a la pérdida de frío: incluso trayectos cortos bajo altas temperaturas pueden deteriorar su frescura y comprometer la inocuidad alimentaria. Contar con una solución térmica simple evita improvisar y protege la calidad del producto hasta el último minuto.
 
-### **Así funciona el sistema térmico de Marea Alta: Sobre Freddo® + Gelpack Tres Osos®**
+## **Así funciona el sistema térmico de Marea Alta: Sobre Freddo® + Gelpack Tres Osos®**
 
 A diferencia de una bolsa reutilizable convencional, el Sobre Térmico Freddo® está diseñado específicamente como conservador de cadena de frío para usos cotidianos y exigentes:
 
@@ -34,7 +34,7 @@ A diferencia de una bolsa reutilizable convencional, el Sobre Térmico Freddo® 
 - **Cierre hermético y práctico:** incorpora aleta de cierre de 5 cm y sello doble contacto de 12 cm de ancho para una manipulación rápida y segura.
 - **Formatos adaptables:** disponible en 18x21 cm, 22x29 cm y tamaños especiales según el volumen de cada traslado.
 
-### **Aplicaciones más allá del supermercado**
+## **Aplicaciones más allá del supermercado**
 
 Su diseño liviano, seguro e inocuo permite utilizar el Sobre Térmico Freddo® tanto en el día a día como en operaciones comerciales y de salud en Chile y el Cono Sur:
 
