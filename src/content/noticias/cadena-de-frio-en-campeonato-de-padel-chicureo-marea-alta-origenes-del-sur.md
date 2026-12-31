@@ -31,8 +31,8 @@ Con temperaturas estivales proyectadas entre **30 °C y 38 °C en Chile**, una b
 
 Para blindar la operación durante todo el evento se combinaron tres soluciones térmicas complementarias:
 
-- **[Gelpack Tres Osos](/productos/gelpack-tres-osos):** refrigerante multipropósito para mantención estable de temperatura en conservadores y despachos de apoyo.
-- **[Cajas térmicas Freddo Box](/productos/freddo-box) Rental:** versión con interior de acero inoxidable y **[placas térmicas rígidas](/productos/placa-termica)** eutécticas para máxima autonomía en eventos y traslados exigentes.
+- [**Gelpack Tres Osos**](/productos/gelpack-tres-osos)**:** refrigerante multipropósito para mantención estable de temperatura en conservadores y despachos de apoyo.
+- [**Cajas térmicas Freddo Box**](/productos/freddo-box) **Rental:** versión con interior de acero inoxidable y [**placas térmicas rígidas**](/productos/placa-termica)  para máxima autonomía en eventos y traslados exigentes.
 - **Coolers con control térmico:** configurados para estabilizar insumos delicados —como chocolates— alrededor de los 8 °C.
 
 [Mira el resumen técnico en YouTube](https://youtu.be/m-jZXGkm7XM)
