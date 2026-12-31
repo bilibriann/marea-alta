@@ -1,5 +1,5 @@
 ---
-titulo: Protege la Cadena de Frío en Épocas de Alta Temperatura con el Sobre Térmico Freddo
+titulo: 'Sobre Térmico Freddo: embalaje térmico para última milla y farmacia en verano'
 imagen_destacada: /images/gemini_generated_image_pn2g6jpn2g6jpn2g.jpeg
 fecha: 2026-12-01
 extracto: Ante las altas temperaturas del verano, el Sobre Térmico Freddo garantiza la protección de productos sensibles (farmacéuticos y alimentos) manteniendo un rango constante de 2° a 8°C durante el transporte.
