@@ -42,7 +42,7 @@ Su diseño liviano, seguro e inocuo permite utilizar el Sobre Térmico Freddo® 
 - **Sector farmacéutico y cuidado personal:** traslado seguro de vacunas, insulina y medicinas termolábiles (rango de referencia de 2 °C a 8 °C en la línea Freddo).
 - **Uso cotidiano:** compras semanales, viajes cortos y salidas de verano donde se requiere tranquilidad térmica sin equipos voluminosos.
 
-### **Preguntas frecuentes sobre conservación térmica en compras y traslados**
+## **Preguntas frecuentes sobre conservación térmica en compras y traslados**
 
 **¿Qué alimentos conviene proteger dentro del Sobre Térmico Freddo®?** Carnes, pescados, lácteos y cualquier producto refrigerado o congelado sensible a las altas temperaturas durante el traslado.
 
