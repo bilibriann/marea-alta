@@ -1,45 +1,48 @@
 ---
-titulo: Cadena de Frío en Campeonato de Pádel Chicureo | Marea Alta & Orígenes del Sur
+titulo: 'Cadena de frío para eventos gastronómicos en verano: caso Campeonato de Pádel Chicureo'
 imagen_destacada: /images/gemini_generated_image_xme9sgxme9sgxme9.jpeg
 fecha: 2026-12-10
-extracto: ' Marea Alta, Glutlack y Orígenes del Sur se unen en el Campeonato de Pádel Chicureo para mantener la calidad y la cadena de frío en alimentos y entregaron kits de recuperación para los deportistas.'
+extracto: 'Caso real de logística de frío en verano: Marea Alta, Glutlack y Orígenes del Sur mantuvieron carnes premium, embutidos y chocolates seguros entre 30 °C y 38 °C con Freddo Box, placas térmicas y Gelpack Tres Osos.'
 logo: ''
-meta_titulo: Cadena de Frío en Campeonato de Pádel Chicureo | Marea Alta & Orígenes del Sur
-meta_descripcion: Descubre cómo Marea Alta y Orígenes del Sur garantizan la cadena de frío y seguridad alimentaria para carnes premium y eventos durante el verano en Chile.
+meta_titulo: Cadena de Frío para Eventos en Verano | Marea Alta
+meta_descripcion: Cómo mantener la cadena de frío a 30–38 °C en eventos gastronómicos y catering en Chile con Freddo Box, placas térmicas y Gelpack Tres Osos.
 palabras_clave:
-  - cadena de frío
-  - logística de frío
-  - Campeonato de Pádel Chicureo
-  - Orígenes del Sur
+  - cadena de frío para eventos gastronómicos
+  - logística de frío en verano Chile
+  - cajas térmicas para eventos
+  - transporte de carnes premium
   - Marea Alta
   - Glutlack
   - transporte de productos alimenticios
   - eventos gastronómicos
-  - cajas térmicas
-  - Freddo Box
+  - Freddo Box Rental
   - Gelpack Tres Osos
 ---
 
-Durante el reciente Campeonato de Pádel en Chicureo, **Marea Alta** y **Glutlack** se unieron estratégicamente con **Orígenes del Sur** (representados por Miguel y Claudio) para garantizar la máxima calidad y inocuidad en el traslado y conservación de productos alimentarios.
+Mantener la **cadena de frío en eventos gastronómicos de verano** exige equipos profesionales capaces de resistir altas temperaturas exteriores sin poner en riesgo la inocuidad alimentaria. Durante el Campeonato de Pádel en Chicureo, **Marea Alta** y **Glutlack** trabajaron junto a **Orígenes del Sur** (liderados por Miguel y Claudio) para resguardar el traslado y la conservación de carnes premium, embutidos artesanales y chocolates durante toda la jornada.
 
-[Visita el instagram de Orígenes del Sur](https://www.instagram.com/origenesdelsur.scl/)
+Puedes conocer más sobre su trabajo en el [Instagram de Orígenes del Sur](https://www.instagram.com/origenesdelsur.scl/).
 
-**El desafío de las altas temperaturas estivales**
+## El desafío de operar con 30 °C a 38 °C en eventos masivos
 
-Con temperaturas de verano proyectadas entre 30°C y 38°C en Chile, mantener una **cadena de frío ininterrumpida** se vuelve imprescindible. Esto asegura que productos delicados como carnes premium y embutidos artesanales lleguen en condiciones óptimas al consumidor final durante eventos de gran concurrencia.
+Con temperaturas estivales proyectadas entre **30 °C y 38 °C en Chile**, una bolsa térmica convencional no basta para eventos de larga duración ni servicio de catering al aire libre. Cualquier quiebre térmico compromete la frescura, la textura y la seguridad sanitaria de alimentos perecibles de alto valor.
 
-**Tecnología aplicada a la conservación**
+## Equipamiento de logística de frío desplegado en terreno
 
-Para este evento se desplegaron diversas herramientas profesionales de cadena de frío:
+Para blindar la operación durante todo el evento se combinaron tres soluciones térmicas complementarias:
 
-- **Gelpack Tres Osos:** Solución clásica para la mantención constante de la temperatura.
-- **Cajas Térmicas Freddo Box Rental:** Equipadas con interior de acero inoxidable y placas eutécticas rígidas para máxima autonomía.
-- **Coolers con control térmico:** Diseñados para estabilizar la temperatura alrededor de los 8°C en insumos sensibles como chocolates.
+- **[Gelpack Tres Osos](/productos/gelpack-tres-osos):** refrigerante multipropósito para mantención estable de temperatura en conservadores y despachos de apoyo.
+- **[Cajas térmicas Freddo Box](/productos/freddo-box) Rental:** versión con interior de acero inoxidable y **[placas térmicas rígidas](/productos/placa-termica)** eutécticas para máxima autonomía en eventos y traslados exigentes.
+- **Coolers con control térmico:** configurados para estabilizar insumos delicados —como chocolates— alrededor de los 8 °C.
 
-[Míralo en Youtube](https://youtu.be/m-jZXGkm7XM)
+[Mira el resumen técnico en YouTube](https://youtu.be/m-jZXGkm7XM)
 
-**Apoyo al rendimiento deportivo**
+## Respaldo técnico para banquetería, catering y marcas gourmet
 
-Adicionalmente, se entregaron kits de recuperación para los participantes del torneo, los cuales incluyeron **Toallas HidroMax60** y **Compresa fría Sollievo**, enfocados en aliviar tensiones musculares y apoyar la recuperación de los atletas.
+Además de la operación gastronómica, el encuentro incluyó apoyo para los jugadores en cancha —puedes leer ese enfoque en nuestra nota sobre [recuperación deportiva e higiene en el Torneo de Pádel Chicureo](/noticias/marea-alta-y-glutlack-presentes-en-el-torneo-de-padel-origenes-del-sur-bienestar-rendimiento-y-comunidad-en-chicureo)—.
 
-Con esta alianza, Marea Alta y Glutlack reafirman su compromiso con la excelencia logística y el fortalecimiento de colaboraciones en el sector gastronómico y de eventos deportivos.
+Todo nuestro equipamiento cuenta con procesos certificados bajo estándar ISO 9001 por AENOR (puedes revisar nuestro [departamento de Control de Calidad](/control-de-calidad)).
+
+## Cotiza soluciones de cadena de frío para tu próximo evento
+
+¿Organizas un evento gastronómico, feria o despacho de alimentos refrigerados en temporada de calor? [Solicita una cotización personalizada con Marea Alta](/contacto) y define la configuración ideal de cajas térmicas, placas y gelpacks según tu volumen y horas de autonomía.
