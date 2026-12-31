@@ -1,11 +1,11 @@
 ---
-titulo: "Freddo Box: La Revolución en Cajas Térmicas para la Cadena de Frío en Logística Farmacéutica y Alimentaria"
+titulo: 'Freddo Box: La Revolución en Cajas Térmicas para la Cadena de Frío en Logística Farmacéutica y Alimentaria'
 imagen_destacada: /images/noticias/freddo-box.webp
-logo: /images/noticias/logo-freddo-box.webp
 fecha: 2026-10-15
-extracto: "Conoce la nueva Freddo Box de Marea Alta - Glutlack. Caja térmica de 37L con autonomía de 2 °C a 8 °C de forma prolongada para logística farmacéutica y alimentaria."
-meta_titulo: "Cajas Térmicas para Cadena de Frío: Freddo Box 37L | Marea Alta"
-meta_descripcion: "Conoce la nueva Freddo Box de Marea Alta - Glutlack. Caja térmica de 37L con autonomía de 2 °C a 8 °C de forma prolongada para logística farmacéutica y alimentaria."
+extracto: Conoce la nueva Freddo Box de Marea Alta - Glutlack. Caja térmica de 37L con autonomía de 2 °C a 8 °C de forma prolongada para logística farmacéutica y alimentaria.
+logo: /images/noticias/logo-freddo-box.webp
+meta_titulo: 'Cajas Térmicas para Cadena de Frío: Freddo Box 37L | Marea Alta'
+meta_descripcion: Conoce la nueva Freddo Box de Marea Alta - Glutlack. Caja térmica de 37L con autonomía de 2 °C a 8 °C de forma prolongada para logística farmacéutica y alimentaria.
 palabras_clave:
   - cadena de frío
   - cajas térmicas
@@ -64,4 +64,4 @@ Fabricada con materiales de nivel industrial altamente resistentes, la Freddo Bo
 
 ## ¿Listo para Elevar el Estándar de tus Operaciones Térmicas?
 
-Garantiza la excelencia e integridad de cada envío desde el origen hasta el destino con la ingeniería de la nueva Freddo Box. [Cotiza acá](/productos/freddo-box)
+Garantiza la excelencia e integridad de cada envío desde el origen hasta el destino con la ingeniería de la nueva Freddo Box. [Cotiza la caja térmica Freddo Box 37L](/productos/freddo-box)
