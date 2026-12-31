@@ -22,7 +22,7 @@ El [**Gelpack Tres Osos**](/productos/gelpack-tres-osos), diseñado y fabricado 
 
 - **Multisello de alta resistencia:** disponible en envases trilaminado, bilaminado y metalizado/aluminizado, evitando fugas frente a carga, fricción y apilamiento.
 - **Inocuidad alimentaria y farmacéutica (FDA):** cumple los requerimientos de la FDA para uso como aditivo en productos alimenticios y farmacéuticos, seguro en contacto con alimentos.
-- **Formatos y gramajes estándar:** 10x15 cm, 15x19 cm y 15x24 cm, en gramajes de 80 g, 300 g y 400 g _(perzonalizable)_.
+- - **Formatos y gramajes estándar:** 10x15 cm, 15x19 cm y 15x24 cm, en gramajes de 80 g, 300 g y 400 g *(formatos personalizables al cotizar)*.,
 - **Respaldo directo de fábrica:** fabricación nacional con continuidad de inventario, asesoría técnica y procesos auditados bajo ISO 9001 ([ver Control de Calidad](/control-de-calidad)).
 
 ## Aplicaciones principales por industria
