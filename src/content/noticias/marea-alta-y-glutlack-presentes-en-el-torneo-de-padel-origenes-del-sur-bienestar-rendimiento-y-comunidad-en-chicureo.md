@@ -1,6 +1,6 @@
 ---
 titulo: 'Recuperación deportiva e higiene en cancha: Marea Alta y Glutlack en el Torneo de Pádel Chicureo'
-imagen_destacada: /images/portada_horizontal.jpeg
+imagen_destacada: /images/torneo-padel-chicureo-recuperacion.webp
 fecha: 2026-12-17
 extracto: Como auspiciadores oficiales del primer Campeonato de Pádel de Orígenes del Sur en Chicureo, Marea Alta y Glutlack entregaron kits de recuperación deportiva con Gel Sollievo y toallas reutilizables HidroMax 60.
 logo: ''

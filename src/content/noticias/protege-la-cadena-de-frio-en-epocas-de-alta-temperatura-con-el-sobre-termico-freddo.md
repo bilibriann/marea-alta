@@ -1,6 +1,6 @@
 ---
 titulo: 'Sobre Térmico Freddo: embalaje térmico para última milla y farmacia en verano'
-imagen_destacada: /images/gemini_generated_image_pn2g6jpn2g6jpn2g.jpeg
+imagen_destacada: /images/sobre-termico-freddo-b2b.webp
 fecha: 2026-12-01
 extracto: 'Embalaje térmico liviano para operaciones B2B, farmacia y última milla en Chile: mantiene un rango de 2 °C a 8 °C frente a altas temperaturas de verano.'
 logo: ''

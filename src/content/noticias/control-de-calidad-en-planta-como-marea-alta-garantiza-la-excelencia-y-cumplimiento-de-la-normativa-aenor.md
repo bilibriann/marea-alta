@@ -1,6 +1,6 @@
 ---
 titulo: 'Control de Calidad en Planta: Cómo Marea Alta Garantiza la Excelencia y Cumplimiento de la Normativa AENOR'
-imagen_destacada: /images/portada_augusto.jpeg
+imagen_destacada: /images/control-calidad-aenor-planta.webp
 fecha: 2026-11-17
 extracto: Descubre cómo Marea Alta garantiza la excelencia operacional mediante un control de calidad riguroso en planta, trazabilidad total, gestión del producto no conforme y el cumplimiento de las normativas AENOR.
 logo: ''

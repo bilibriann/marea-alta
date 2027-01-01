@@ -1,6 +1,6 @@
 ---
 titulo: Cómo mantener la cadena de frío del supermercado en verano con el Sobre Térmico Freddo®
-imagen_destacada: /images/portada_horizontal_marea_alta_video3.jpg
+imagen_destacada: /images/sobre-termico-freddo-supermercado.webp
 fecha: 2026-12-29
 extracto: Descubre cómo proteger carnes, pescados y lácteos durante tus traslados en verano con el Sobre Térmico Freddo® y Gelpack Tres Osos® de Marea Alta Chile.
 logo: ''

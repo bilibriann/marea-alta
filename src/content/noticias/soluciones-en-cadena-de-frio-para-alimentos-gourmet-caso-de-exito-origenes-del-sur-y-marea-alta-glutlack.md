@@ -1,6 +1,6 @@
 ---
 titulo: 'Cadena de frío para alimentos gourmet y carnes premium: caso de éxito Orígenes del Sur'
-imagen_destacada: /images/gemini_generated_image_ruldseruldseruld.jpeg
+imagen_destacada: /images/caso-origenes-del-sur-gourmet.webp
 fecha: 2026-12-15
 extracto: 'Caso de éxito B2B: Marea Alta optimiza la logística de productos perecibles de Orígenes del Sur mediante asesoría técnica, geles refrigerantes Tres Osos y empaques térmicos de alta autonomía.'
 logo: ''

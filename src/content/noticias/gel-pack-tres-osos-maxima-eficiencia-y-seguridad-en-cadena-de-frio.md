@@ -1,6 +1,6 @@
 ---
 titulo: 'Gelpack Tres Osos: máxima eficiencia e inocuidad FDA en cadena de frío'
-imagen_destacada: /images/DSC03852.JPG
+imagen_destacada: /images/gelpack-tres-osos-planta.webp
 fecha: 2026-11-10
 extracto: 'Gel Pack Tres Osos de Marea Alta: el refrigerante líder en Chile con estructura trilaminada e inocuidad FDA para proteger la cadena de frío.'
 logo: ''

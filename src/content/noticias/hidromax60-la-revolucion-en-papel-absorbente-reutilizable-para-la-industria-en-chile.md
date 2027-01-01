@@ -1,6 +1,6 @@
 ---
 titulo: 'HidroMax 60: papel absorbente industrial reutilizable para plantas y laboratorios en Chile'
-imagen_destacada: /images/portada-hidromax-corregida.jpeg
+imagen_destacada: /images/hidromax60-papel-absorbente.webp
 fecha: 2026-11-24
 extracto: Hidromax60 es la solución en papel absorbente de alta resistencia para la industria farmacéutica, pesquera y de laboratorios. Descubre cómo reducir costos y residuos con una toalla reutilizable y lavable.
 logo: ''

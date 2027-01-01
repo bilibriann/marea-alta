@@ -1,6 +1,6 @@
 ---
 titulo: 'Cadena de frío para eventos gastronómicos en verano: caso Campeonato de Pádel Chicureo'
-imagen_destacada: /images/gemini_generated_image_xme9sgxme9sgxme9.jpeg
+imagen_destacada: /images/padel-chicureo-eventos-frio.webp
 fecha: 2026-12-10
 extracto: 'Caso real de logística de frío en verano: Marea Alta, Glutlack y Orígenes del Sur mantuvieron carnes premium, embutidos y chocolates seguros entre 30 °C y 38 °C con Freddo Box, placas térmicas y Gelpack Tres Osos.'
 logo: ''

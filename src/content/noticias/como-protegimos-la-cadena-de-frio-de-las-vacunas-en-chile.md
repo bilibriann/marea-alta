@@ -1,6 +1,6 @@
 ---
 titulo: Cómo protegimos la cadena de frío de las vacunas en Chile
-imagen_destacada: /images/foto-principal.jpeg
+imagen_destacada: /images/cadena-de-frio-vacunas-chile.webp
 fecha: 2026-11-05
 extracto: Marea Alta ofrece soluciones de empaque térmico y gel packs con inocuidad certificada y alta precisión en la cadena de frío, respaldadas por su experiencia en la distribución a gran escala de vacunas durante la emergencia sanitaria en Chile.
 logo: ''
