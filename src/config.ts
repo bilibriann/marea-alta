@@ -29,8 +29,8 @@ export const siteConfig: SiteConfig = {
     direccion: 'José Joaquín Prieto 9001, Bodegas 11-12, Galpón 2, Lo Espejo, RM',
     horario: 'Lun–Vie, 9:00–18:00',
   },
-  // LinkedIn es la única red del sitio: Instagram y Facebook se omitieron.
   redes: {
     linkedin: 'https://www.linkedin.com/company/mareaalta-latam/',
+    youtube: 'https://www.youtube.com/@MareaAlta-Latam',
   },
 }

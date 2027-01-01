@@ -15,9 +15,12 @@ import { CertificacionesSection } from './_components/CertificacionesSection'
 import { ContactoSection } from './_components/ContactoSection'
 
 export const metadata: Metadata = {
-  title: 'Inicio',
+  title: {
+    absolute: 'Soluciones de Cadena de Frío y Gel Refrigerante en Chile | Marea Alta',
+  },
   description:
-    'Marea Alta: 36 años fabricando soluciones de cadena de frío para las industrias farmacéutica, alimentaria y logística en Chile.',
+    '36 años fabricando Gelpack Tres Osos, sobres y cajas térmicas certificadas ISO 9001 para logística farmacéutica, alimentaria y última milla en Chile.',
+  alternates: { canonical: '/' },
 }
 
 export default async function HomePage() {

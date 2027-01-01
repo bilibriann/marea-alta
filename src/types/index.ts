@@ -21,5 +21,6 @@ export interface SiteConfig {
   }
   redes: {
     linkedin: string
+    youtube: string
   }
 }

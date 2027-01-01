@@ -1,9 +1,11 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { siteConfig } from '@/config'
-import { CallIcon, MailIcon, LinkedinIcon } from '@/components/icons'
+import { CallIcon, MailIcon, LinkedinIcon, YoutubeIcon } from '@/components/icons'
 
 export function Footer() {
+  const telefonoHref = `tel:${siteConfig.contacto.telefono.replace(/[^\d+]/g, '')}`
+
   return (
     <footer className="border-t-4 border-primary bg-inverse-surface py-20 text-white">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 md:grid-cols-4 md:px-12">
@@ -20,9 +22,9 @@ export function Footer() {
           <p className="leading-relaxed text-white/60">{siteConfig.description}</p>
         </div>
         <div className="space-y-6">
-          <h4 className="text-sm font-bold uppercase tracking-widest text-accent">
+          <p className="text-sm font-bold uppercase tracking-widest text-accent">
             Enlaces Rápidos
-          </h4>
+          </p>
           <ul className="space-y-4">
             {siteConfig.nav
               .filter((item) => !item.menu)
@@ -39,23 +41,28 @@ export function Footer() {
           </ul>
         </div>
         <div className="space-y-6">
-          <h4 className="text-sm font-bold uppercase tracking-widest text-accent">
+          <p className="text-sm font-bold uppercase tracking-widest text-accent">
             Contacto
-          </h4>
+          </p>
           <div className="space-y-4">
-            <p className="flex items-center gap-2 text-sm text-white/70">
+            <a
+              href={`mailto:${siteConfig.contacto.email}`}
+              className="flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white"
+            >
               <MailIcon className="h-4 w-4 text-accent" /> {siteConfig.contacto.email}
-            </p>
-            <p className="flex items-center gap-2 text-sm text-white/70">
+            </a>
+            <a
+              href={telefonoHref}
+              className="flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white"
+            >
               <CallIcon className="h-4 w-4 text-accent" /> {siteConfig.contacto.telefono}
-            </p>
+            </a>
           </div>
         </div>
         <div className="space-y-6">
-          <h4 className="text-sm font-bold uppercase tracking-widest text-accent">
+          <p className="text-sm font-bold uppercase tracking-widest text-accent">
             Síguenos
-          </h4>
-          {/* LinkedIn es la única red del sitio (siteConfig.redes). */}
+          </p>
           <div className="flex gap-4">
             <a
               href={siteConfig.redes.linkedin}
@@ -65,6 +72,15 @@ export function Footer() {
               className="flex h-12 w-12 items-center justify-center rounded-md border border-white/10 bg-white/5 transition-colors hover:border-white/40 hover:bg-white/10"
             >
               <LinkedinIcon className="h-5 w-5" />
+            </a>
+            <a
+              href={siteConfig.redes.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Marea Alta en YouTube"
+              className="flex h-12 w-12 items-center justify-center rounded-md border border-white/10 bg-white/5 transition-colors hover:border-white/40 hover:bg-white/10"
+            >
+              <YoutubeIcon className="h-5 w-5" />
             </a>
           </div>
           <Image

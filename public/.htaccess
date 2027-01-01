@@ -12,12 +12,11 @@ DirectorySlash Off
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Canonical host: www -> sin www (301 permanente).
+  RewriteCond %{HTTP_HOST} ^www\.mareaalta-latam\.com$ [NC]
+  RewriteRule ^(.*)$ https://mareaalta-latam.com/$1 [R=301,L]
+
   # URLs viejas con tildes -> nuevas sin tildes (301 = movida para siempre).
-  # Esas noticias se publicaron primero con tildes en la URL, que en Hostinger
-  # daban 404. Van antes que la regla de .html para que respondan primero.
-  # Cada letra con tilde se escribe como o?[\x80-\xFF]{2}: coincide si llega
-  # como un carácter (ó = 2 bytes) o descompuesta (o + tilde de 2 bytes). Exige
-  # bytes no-ASCII, así la URL nueva (sin tildes) no coincide y no hay bucle.
   RewriteRule ^noticias/co?[\x80-\xFF]{2}mo-protegimos-la-cadena-de-fri?[\x80-\xFF]{2}o-de-las-vacunas-en-chile(\.html)?/?$ /noticias/como-protegimos-la-cadena-de-frio-de-las-vacunas-en-chile [R=301,L]
   RewriteRule ^noticias/gel-pack-tres-osos-ma?[\x80-\xFF]{2}xima-eficiencia-y-seguridad-en-cadena-de-fri?[\x80-\xFF]{2}o(\.html)?/?$ /noticias/gel-pack-tres-osos-maxima-eficiencia-y-seguridad-en-cadena-de-frio [R=301,L]
   RewriteRule "^images/Almace?[\x80-\xFF]{2}n industrial con carretilla elevadora\.png$" /images/almacen-industrial-con-carretilla-elevadora.png [R=301,L]
@@ -38,31 +37,28 @@ ErrorDocument 404 /404.html
 # Cabeceras de seguridad. HTTPS y la redirección desde http ya las pone
 # Hostinger; esto completa lo que falta.
 <IfModule mod_headers.c>
-  # El navegador recuerda por un año que este dominio va solo por HTTPS.
-  # Sin includeSubDomains: no sabemos si todos los subdominios tienen SSL.
   Header always set Strict-Transport-Security "max-age=31536000"
-  # Ningún otro sitio puede meter estas páginas en un iframe (clickjacking).
   Header always set X-Frame-Options "SAMEORIGIN"
-  # El navegador no adivina el tipo de un archivo: usa el que declaramos.
   Header always set X-Content-Type-Options "nosniff"
-  # A sitios externos solo se les informa el dominio, no la URL completa.
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  # Cámara, micrófono, ubicación y pagos apagados: el sitio no los usa. No se
-  # tocan los permisos que necesita el video embebido de YouTube.
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 </IfModule>
 
-# Assets con hash: cache larga. HTML: siempre revalidar.
+# Assets con hash e imágenes: cache larga. HTML: siempre revalidar.
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType text/html "access plus 0 seconds"
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
   ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
   ExpiresByType image/svg+xml "access plus 1 year"
   ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType application/pdf "access plus 1 month"
 </IfModule>
 
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json application/xml text/xml text/plain
 </IfModule>

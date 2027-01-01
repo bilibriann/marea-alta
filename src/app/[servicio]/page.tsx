@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import { siteConfig } from '@/config'
 import { getAllServicios, getServicio } from '@/lib/servicios'
 import { getCertificaciones, getSectores } from '@/lib/home'
 import { temaServicio } from '@/lib/serviciosTema'
@@ -11,25 +12,6 @@ import { RielServicio } from './_components/RielServicio'
 import { OtrosServicios } from './_components/OtrosServicios'
 
 export const dynamicParams = false
-
-const CONTRATO = `<!--
-THESIS: La página de un servicio es su ficha de ensayo, no un folleto ni un artículo:
-todo se escanea de una pasada. Rechaza el hero de foto genérica, la grilla de tarjetas
-icono+titulo+texto y cualquier bloque de lectura larga.
-OWN-WORLD: Paleta del manual — Azul #045684, Azul profundo #083645, Verde claro #abc883,
-Crema #f9efd4 sobre #fefdf9. Bandas planas a sangre, hairlines de 1px, radio 6px, cero
-sombra. Poppins en prosa, JetBrains Mono en mayúsculas para todo dato. Un dibujo técnico
-autoral por servicio.
-STORY: El comprador técnico entiende el alcance en un párrafo, escanea las etapas y las
-normas que lo respaldan, y pide cotización sin perder de vista el riel lateral.
-FIRST VIEWPORT: Banda a sangre en el color del servicio; a la izquierda índice mono, H1 y
-resumen sobre dos acciones; a la derecha panel cuadrado con el motivo técnico dibujándose.
-Bajo la banda, franja de cuatro datos verificables.
-FORM: Columna editorial + riel técnico persistente; candidato 5 de la lista ordenada;
-seed 8603f432.
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review,
-the verdict, and DESIGN.md
--->`
 
 export async function generateStaticParams() {
   const servicios = await getAllServicios()
@@ -47,6 +29,12 @@ export async function generateMetadata({
   return {
     title: servicio.titulo,
     description: servicio.resumen,
+    alternates: { canonical: `/${slug}` },
+    openGraph: {
+      title: `${servicio.titulo} | ${siteConfig.name}`,
+      description: servicio.resumen,
+      url: `/${slug}`,
+    },
   }
 }
 
@@ -67,9 +55,33 @@ export default async function ServicioPage({
   const tema = temaServicio(servicio.slug, servicio.orden)
   const nombresSector = new Map(sectores.map((s) => [s.slug, s.nombre]))
 
+  const jsonLdServicio = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        name: servicio.titulo,
+        description: servicio.resumen,
+        provider: { '@id': `${siteConfig.url}/#organization` },
+        areaServed: { '@type': 'Country', name: 'Chile' },
+        url: `${siteConfig.url}/${slug}`,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: siteConfig.url },
+          { '@type': 'ListItem', position: 2, name: servicio.titulo, item: `${siteConfig.url}/${slug}` },
+        ],
+      },
+    ],
+  }
+
   return (
     <>
-      <div hidden dangerouslySetInnerHTML={{ __html: CONTRATO }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdServicio) }}
+      />
 
       <BandaServicio servicio={servicio} tema={tema} />
 
