@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react'
 import { Button } from '@/components/Button'
+import { trackEvent } from '@/lib/analytics'
 import { CAMPO_TRAMPA, LIMITES, sendCotizacionForm } from '@/lib/forms'
 import { CampoTrampa } from '@/components/CampoTrampa'
 
@@ -31,6 +32,9 @@ export function CotizacionForm({ producto, productoUrl, cantidades }: Props) {
     const result = await sendCotizacionForm({
       nombre: String(data.get('nombre') ?? ''),
       apellido: String(data.get('apellido') ?? ''),
+      empresa: String(data.get('empresa') ?? ''),
+      telefono: String(data.get('telefono') ?? ''),
+      region: String(data.get('region') ?? ''),
       email: String(data.get('email') ?? ''),
       mensaje: String(data.get('mensaje') ?? ''),
       producto,
@@ -40,6 +44,7 @@ export function CotizacionForm({ producto, productoUrl, cantidades }: Props) {
     })
 
     if (result.ok) {
+      trackEvent('generate_lead', { form_type: 'cotizacion_producto', product: producto })
       setStatus('success')
       form.reset()
     } else {
@@ -52,7 +57,7 @@ export function CotizacionForm({ producto, productoUrl, cantidades }: Props) {
     return (
       <div className="border border-tertiary bg-tertiary-container/10 p-8 text-center">
         <p className="font-semibold text-tertiary">
-          ¡Listo! Recibimos tu solicitud de cotización, te contactaremos a la brevedad.
+          ¡Listo! Recibimos tu solicitud de cotización. Te responderemos lo más pronto posible. Si no recibes respuesta en 24 horas, revisa tu carpeta de spam o contáctanos directamente a través de WhatsApp.
         </p>
       </div>
     )
@@ -61,8 +66,6 @@ export function CotizacionForm({ producto, productoUrl, cantidades }: Props) {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <CampoTrampa />
-      {/* Prellenado y no editable: la cotización siempre queda atada al producto
-          de esta página, y el visitante ve cuál es antes de enviar. */}
       <div>
         <label htmlFor="producto" className="mb-2 block text-sm font-medium text-on-surface">
           Producto
@@ -106,23 +109,69 @@ export function CotizacionForm({ producto, productoUrl, cantidades }: Props) {
         </div>
       </div>
 
-      <div>
-        <label htmlFor="email" className="mb-2 block text-sm font-medium text-on-surface">
-          Email
-        </label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          required
-          maxLength={LIMITES.email}
-          className={inputClass}
-        />
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div>
+          <label htmlFor="empresa" className="mb-2 block text-sm font-medium text-on-surface">
+            Empresa <span className="font-normal text-on-surface-variant">(opcional)</span>
+          </label>
+          <input
+            id="empresa"
+            name="empresa"
+            type="text"
+            autoComplete="organization"
+            maxLength={LIMITES.empresa}
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label htmlFor="telefono" className="mb-2 block text-sm font-medium text-on-surface">
+            Teléfono / WhatsApp <span className="font-normal text-on-surface-variant">(opcional)</span>
+          </label>
+          <input
+            id="telefono"
+            name="telefono"
+            type="tel"
+            autoComplete="tel"
+            placeholder="+56 9 ..."
+            maxLength={LIMITES.telefono}
+            className={inputClass}
+          />
+        </div>
+      </div>
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div>
+          <label htmlFor="email" className="mb-2 block text-sm font-medium text-on-surface">
+            Email
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            maxLength={LIMITES.email}
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label htmlFor="region" className="mb-2 block text-sm font-medium text-on-surface">
+            Región / Ciudad <span className="font-normal text-on-surface-variant">(opcional)</span>
+          </label>
+          <input
+            id="region"
+            name="region"
+            type="text"
+            placeholder="Ej: Santiago, Puerto Montt"
+            maxLength={LIMITES.region}
+            className={inputClass}
+          />
+        </div>
       </div>
 
       <div>
         <label htmlFor="mensaje" className="mb-2 block text-sm font-medium text-on-surface">
-          Mensaje
+          Mensaje (formato, volumen estimado y uso)
         </label>
         <textarea
           id="mensaje"

@@ -3,6 +3,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { AlertCircle, CheckCircle2, Clock, Loader2, Mail, MapPin, Phone } from 'lucide-react'
 import { siteConfig } from '@/config'
+import { trackEvent } from '@/lib/analytics'
 import { CAMPO_TRAMPA, LIMITES, sendContactForm } from '@/lib/forms'
 import { CampoTrampa } from '@/components/CampoTrampa'
 
@@ -75,12 +76,15 @@ export function ContactoForm() {
     setStatus('sending')
     const result = await sendContactForm({
       nombre: String(data.get('nombre') ?? ''),
+      empresa: String(data.get('empresa') ?? ''),
+      telefono: String(data.get('telefono') ?? ''),
       email: String(data.get('email') ?? ''),
       mensaje: String(data.get('mensaje') ?? ''),
       trampa: String(data.get(CAMPO_TRAMPA) ?? ''),
     })
 
     if (result.ok) {
+      trackEvent('generate_lead', { form_type: 'contacto_general' })
       setStatus('sent')
       form.reset()
     } else {
@@ -95,20 +99,25 @@ export function ContactoForm() {
         <div>
           <h2 className="text-headline-lg-mobile text-on-background">Envíanos un mensaje</h2>
           <p className="mt-2 text-sm text-on-surface-variant">
-            Escríbenos y un especialista te contactará a la brevedad.
+            Escríbenos te responderemos lo más pronto posible. Si no recibes respuesta en 24 horas, revisa tu carpeta de spam o contáctanos directamente a través de WhatsApp.
           </p>
         </div>
         <div className="space-y-6">
           <ContactInfoItem icon={Mail} label="Email">
             <a
               href={`mailto:${siteConfig.contacto.email}`}
+              onClick={() => trackEvent('click_mailto', { location: 'contacto_page' })}
               className="hover:text-primary hover:underline"
             >
               {siteConfig.contacto.email}
             </a>
           </ContactInfoItem>
           <ContactInfoItem icon={Phone} label="Teléfono">
-            <a href={telefonoHref} className="hover:text-primary hover:underline">
+            <a
+              href={telefonoHref}
+              onClick={() => trackEvent('click_tel', { location: 'contacto_page' })}
+              className="hover:text-primary hover:underline"
+            >
               {siteConfig.contacto.telefono}
             </a>
           </ContactInfoItem>
@@ -182,6 +191,39 @@ export function ContactoForm() {
             </div>
           </div>
 
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <div className="space-y-2">
+              <label htmlFor="empresa" className="block text-sm font-semibold text-on-background">
+                Empresa <span className="font-normal text-on-surface-variant">(opcional)</span>
+              </label>
+              <input
+                id="empresa"
+                name="empresa"
+                type="text"
+                autoComplete="organization"
+                maxLength={LIMITES.empresa}
+                placeholder="Nombre de tu empresa"
+                disabled={status === 'sending'}
+                className={`${inputBase} ${inputValid}`}
+              />
+            </div>
+            <div className="space-y-2">
+              <label htmlFor="telefono" className="block text-sm font-semibold text-on-background">
+                Teléfono / WhatsApp <span className="font-normal text-on-surface-variant">(opcional)</span>
+              </label>
+              <input
+                id="telefono"
+                name="telefono"
+                type="tel"
+                autoComplete="tel"
+                maxLength={LIMITES.telefono}
+                placeholder="+56 9 ..."
+                disabled={status === 'sending'}
+                className={`${inputBase} ${inputValid}`}
+              />
+            </div>
+          </div>
+
           <div className="space-y-2">
             <label htmlFor="mensaje" className="block text-sm font-semibold text-on-background">
               Mensaje
@@ -223,7 +265,7 @@ export function ContactoForm() {
               className="flex items-center gap-3 rounded-lg border border-tertiary/30 bg-tertiary-container/40 p-4 text-sm font-medium text-tertiary"
             >
               <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
-              Mensaje enviado. Nos pondremos en contacto a la brevedad.
+              Mensaje enviado. Te responderemos en menos de 24 horas hábiles.
             </p>
           )}
           {status === 'error' && (

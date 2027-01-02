@@ -1,23 +1,13 @@
 # Sveltia CMS — configuración de colecciones para Marea Alta.
-#
-# Este archivo vive en el proyecto `admin/` (deploy separado, protegido por
-# proxy.ts) y NO en el repo del sitio público — ver admin/README.md.
-# El backend de git apunta al repo donde vive el contenido real (src/content/).
 backend:
   name: github
   repo: bilibriann/marea-alta
   branch: main
-  # Proxy OAuth propio (admin/src/app/auth, admin/src/app/callback). Si cambia
-  # el dominio del panel, actualizar también la OAuth App de GitHub — ver
-  # admin/README.md.
   base_url: https://marea-alta-admin.vercel.app
 
 media_folder: "public/images"
 public_folder: "/images"
 
-# Nombres de archivo sin tildes, eñes ni espacios. El nombre del .md es la URL
-# de la noticia o el producto, y en Hostinger una URL como
-# /noticias/cómo-…-frío da 404. Lo mismo con las imágenes subidas.
 slug:
   encoding: "ascii"
   clean_accents: true
@@ -38,9 +28,6 @@ collections:
     format: "frontmatter"
     extension: "md"
     identifier_field: nombre
-    # Las imágenes de cada producto caen en su propia carpeta en vez de
-    # amontonarse en /images: la galería de un producto se revisa y se limpia
-    # sin tocar la de los demás.
     media_folder: "/public/images/productos/{{slug}}"
     public_folder: "/images/productos/{{slug}}"
     fields:
@@ -51,6 +38,20 @@ collections:
           widget: "string",
           required: false,
           hint: "Ej: Trilaminado, Caja Display 4 Unidades",
+        }
+      - {
+          label: "Meta título (SEO)",
+          name: "meta_titulo",
+          widget: "string",
+          required: false,
+          hint: "Opcional. Título completo para Google (ideal: menos de 60 caracteres).",
+        }
+      - {
+          label: "Meta descripción (SEO)",
+          name: "meta_descripcion",
+          widget: "text",
+          required: false,
+          hint: "Opcional. Descripción comercial para Google (ideal: 140–155 caracteres).",
         }
       - label: "Galería"
         name: "galeria"

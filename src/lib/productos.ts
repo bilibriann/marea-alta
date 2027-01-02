@@ -4,14 +4,9 @@ import matter from 'gray-matter'
 import { z } from 'zod'
 import { slugDesdeArchivo } from './slug'
 
-// Sveltia CMS guarda un campo opcional vacío como '' en vez de omitirlo,
-// lo que rompe .optional() (espera undefined, no un string vacío). Se
-// normaliza '' a undefined antes de validar.
 const optionalString = (schema: z.ZodString | z.ZodURL) =>
   z.preprocess((v) => (v === '' ? undefined : v), schema.optional())
 
-// Sveltia permite agregar una fila a una lista y dejarla en blanco; se
-// descarta en vez de romper el build.
 const filteredStringList = () =>
   z.preprocess(
     (v) => (Array.isArray(v) ? v.filter((item) => item !== '') : v),
@@ -23,8 +18,6 @@ const opcionGrupoSchema = z.object({
   opciones: z.array(z.string().min(1)).min(1),
 })
 
-// Igual que arriba: una fila de "Agregar grupo" dejada a medias no debe
-// romper el build, se descarta el grupo incompleto.
 const grupoOpcionesListSchema = z.preprocess((v) => {
   if (!Array.isArray(v)) return v
   return v
@@ -48,28 +41,25 @@ const grupoOpcionesListSchema = z.preprocess((v) => {
 }, z.array(opcionGrupoSchema).default([]))
 
 const fichaSchema = z.object({
-  // El PDF vive en public/, así que la ruta empieza en / (ej: /fichas/x.pdf).
   archivo: z
     .string()
     .min(1)
     .refine((v) => v.startsWith('/'), {
       message: 'La ficha debe ser una ruta dentro de public/, empezando por "/" (ej: /fichas/producto.pdf)',
     }),
-  /** Distingue una ficha de otra cuando el producto tiene varias. */
   etiqueta: optionalString(z.string().min(1)),
 })
 
 const productoFrontmatterSchema = z.object({
   nombre: z.string().min(1),
   subtitulo: optionalString(z.string().min(1)),
+  meta_titulo: optionalString(z.string().min(1)),
+  meta_descripcion: optionalString(z.string().min(1)),
   galeria: filteredStringList(),
   grupos_opciones: grupoOpcionesListSchema,
   nota_adicional: optionalString(z.string().min(1)),
   opciones_cantidad: filteredStringList(),
   video_youtube: optionalString(z.url()),
-  // Un producto puede documentarse con más de una ficha: el mismo artículo tiene
-  // fichas separadas por formato (20x28 y 23x29) o por envase (impreso y
-  // metalizado). La etiqueta es lo que distingue un botón de descarga del otro.
   fichas: z.array(fichaSchema).default([]),
 })
 
@@ -124,10 +114,6 @@ export async function getAllProductos(): Promise<Producto[]> {
   )
 }
 
-/**
- * Orden pedido por el cliente. Un producto nuevo creado desde el CMS que no
- * esté en la lista va al final, en orden alfabético.
- */
 const ORDEN_PRODUCTOS = [
   'gelpack-tres-osos',
   'freddo-box',
@@ -142,8 +128,6 @@ function posicion(slug: string): number {
 }
 
 export async function getProducto(slug: string): Promise<Producto | null> {
-  // Se busca en el listado y no por nombre de archivo: el slug no tiene por qué
-  // coincidir letra a letra con el archivo (ver slugDesdeArchivo).
   const productos = await getAllProductos()
   return productos.find((p) => p.slug === slug) ?? null
 }

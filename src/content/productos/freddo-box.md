@@ -1,6 +1,8 @@
 ---
 nombre: "Freddo Box 37 Litros"
 subtitulo: "Caja térmica para cadena de frío de +2 °C a +8 °C"
+meta_titulo: "Freddo Box 37L: Caja Térmica +2 a +8 °C | Marea Alta"
+meta_descripcion: "Caja térmica industrial de 37 litros (+2 °C a +8 °C en condiciones óptimas) con 4 placas rígidas y sensor digital para logística farmacéutica y alimentaria en Chile."
 galeria:
   - /images/productos/caja-termica-37-litros/01-exterior.webp
   - /images/productos/caja-termica-37-litros/02-interior.webp

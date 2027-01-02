@@ -1,6 +1,8 @@
 ---
 nombre: "Sobre Térmico Freddo con Gelpack Tres Osos"
 subtitulo: "Estuche de poliestireno aluminizado para cadena de frío"
+meta_titulo: "Sobre Térmico Freddo con Gelpack | Marea Alta Chile"
+meta_descripcion: "Estuche térmico de poliestireno aluminizado con Gelpack Tres Osos en 18x21 y 22x29 cm para vacunas, insulina, última milla y alimentos en Chile."
 galeria:
   - /images/productos/sobre-termico-freddo/01-sobre-con-gelpack.webp
 grupos_opciones:

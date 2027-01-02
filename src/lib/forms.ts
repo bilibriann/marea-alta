@@ -5,46 +5,29 @@ export interface FormResult {
   error?: string
 }
 
-/**
- * Largo máximo por campo. Los formularios lo usan como `maxLength` y postForm
- * recorta igual, por si alguien quita el atributo desde las devtools.
- */
 export const LIMITES = {
   nombre: 100,
+  empresa: 120,
+  telefono: 30,
+  region: 100,
   email: 254,
   mensaje: 3000,
 } as const
 
-/**
- * Nombre del campo trampa (honeypot). Lo renderiza <CampoTrampa />: invisible
- * para personas, pero los bots que rellenan todo lo que encuentran lo llenan.
- */
 export const CAMPO_TRAMPA = 'sitio_web'
 
-/** Segundos que hay que esperar entre un envío exitoso y el siguiente. */
 const ESPERA_ENTRE_ENVIOS = 30
 let ultimoEnvio = 0
 
 interface EnvioBase {
-  /** Valor del campo trampa. Si viene con algo, quien envía es un bot. */
   trampa?: string
 }
 
-/**
- * Único camino de envío del sitio. Contacto, newsletter y las cotizaciones por
- * producto pasan todos por aquí; no agregues un segundo `fetch` en otro lado.
- *
- * El destinatario sale siempre de CONTACT_EMAIL (src/config.ts). Ojo: en el
- * plan gratuito Web3Forms entrega al buzón asociado a la access key e ignora
- * `to`; se manda igual para que el destino viaje en el payload.
- */
 async function postForm(
   campos: Record<string, string | string[]>,
   asunto: string,
   trampa?: string
 ): Promise<FormResult> {
-  // Al bot se le responde "ok" sin enviar nada: no gasta cuota de Web3Forms
-  // y tampoco recibe una señal de que lo detectamos.
   if (trampa) return { ok: true }
 
   const espera = ESPERA_ENTRE_ENVIOS - Math.floor((Date.now() - ultimoEnvio) / 1000)
@@ -98,6 +81,8 @@ function recortar(valor: string, limite: number): string {
 
 export interface ContactFormData extends EnvioBase {
   nombre: string
+  empresa?: string
+  telefono?: string
   email: string
   mensaje: string
 }
@@ -106,7 +91,14 @@ export async function sendContactForm(data: ContactFormData): Promise<FormResult
   const nombre = recortar(data.nombre, LIMITES.nombre)
   const email = recortar(data.email, LIMITES.email)
   return postForm(
-    { nombre, email, replyto: email, mensaje: recortar(data.mensaje, LIMITES.mensaje) },
+    {
+      nombre,
+      ...(data.empresa ? { empresa: recortar(data.empresa, LIMITES.empresa) } : {}),
+      ...(data.telefono ? { telefono: recortar(data.telefono, LIMITES.telefono) } : {}),
+      email,
+      replyto: email,
+      mensaje: recortar(data.mensaje, LIMITES.mensaje),
+    },
     `Contacto web — ${nombre}`,
     data.trampa
   )
@@ -120,11 +112,12 @@ export async function subscribeNewsletter(email: string): Promise<FormResult> {
 export interface CotizacionFormData extends EnvioBase {
   nombre: string
   apellido: string
+  empresa?: string
+  telefono?: string
+  region?: string
   email: string
   mensaje: string
-  /** Nombre del producto desde cuya página se envía; va prellenado en el form. */
   producto: string
-  /** URL de la ficha del producto, para que el correo enlace de vuelta. */
   productoUrl?: string
   cantidades: string[]
 }
@@ -135,6 +128,9 @@ export async function sendCotizacionForm(data: CotizacionFormData): Promise<Form
     {
       nombre: recortar(data.nombre, LIMITES.nombre),
       apellido: recortar(data.apellido, LIMITES.nombre),
+      ...(data.empresa ? { empresa: recortar(data.empresa, LIMITES.empresa) } : {}),
+      ...(data.telefono ? { telefono: recortar(data.telefono, LIMITES.telefono) } : {}),
+      ...(data.region ? { region: recortar(data.region, LIMITES.region) } : {}),
       email,
       replyto: email,
       mensaje: recortar(data.mensaje, LIMITES.mensaje),

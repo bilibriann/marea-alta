@@ -1,10 +1,19 @@
 import type { Metadata } from 'next'
+import { siteConfig } from '@/config'
 import { ContactoForm } from './_components/ContactoForm'
 import { Reveal } from '@/components/Reveal'
 
 export const metadata: Metadata = {
-  title: 'Contacto',
-  description: 'Contáctenos para consultas sobre nuestros productos y servicios.',
+  title: 'Contacto y Cotizaciones B2B',
+  description:
+    'Cotiza Gelpack Tres Osos, Freddo Box, sobres térmicos, placas térmicas e HidroMax 60 directo de fábrica en Lo Espejo, Santiago.',
+  alternates: { canonical: '/contacto' },
+  openGraph: {
+    title: `Contacto y Cotizaciones | ${siteConfig.name}`,
+    description:
+      'Cotiza soluciones de cadena de frío directo de fábrica en Santiago, Chile. Respuesta en menos de 24 horas hábiles.',
+    url: '/contacto',
+  },
 }
 
 export default function ContactoPage() {

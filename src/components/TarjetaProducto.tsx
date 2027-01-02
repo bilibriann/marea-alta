@@ -14,11 +14,6 @@ interface Props {
   nivelTitulo?: 'h2' | 'h3'
 }
 
-/**
- * La ficha resumida de un producto dentro de una grilla. Vive en un solo lugar
- * porque estaba duplicada entre el home y el catálogo, y los arreglos de estilo
- * llegaban a una copia y no a la otra.
- */
 export function TarjetaProducto({ producto, retraso = 0, nivelTitulo = 'h3' }: Props) {
   const Titulo = nivelTitulo
 
@@ -28,17 +23,13 @@ export function TarjetaProducto({ producto, retraso = 0, nivelTitulo = 'h3' }: P
         href={`/productos/${producto.slug}`}
         className="tarjeta-interactiva group flex h-full flex-col overflow-hidden rounded-md border border-outline-variant bg-white"
       >
-        {/* object-contain y no cover: las fotos son recortes con canal alfa y de
-            proporciones dispares, así que recortarlas se comía media imagen. El
-            padding va en la <img> y no en el contenedor: con `fill` la imagen se
-            posiciona sobre la caja de padding del padre y ahí no la movería. El
-            fondo blanco es de la tarjeta, y a través del alfa es lo que se ve. */}
         <div className="relative h-64 w-full overflow-hidden">
           {producto.galeria[0] ? (
             <Image
               src={producto.galeria[0]}
               alt={producto.nombre}
               fill
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               className="object-contain p-6 transition-transform duration-700 group-hover:scale-105"
             />
           ) : (

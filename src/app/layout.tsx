@@ -1,8 +1,11 @@
 import type { Metadata } from 'next'
+import Script from 'next/script'
 import { Poppins, JetBrains_Mono } from 'next/font/google'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { SmoothScroll } from '@/components/SmoothScroll'
+import { WhatsAppFloat } from '@/components/WhatsAppFloat'
+import { GA_MEASUREMENT_ID } from '@/lib/analytics'
 import { siteConfig } from '@/config'
 import { getAllServicios } from '@/lib/servicios'
 import './globals.css'
@@ -98,10 +101,18 @@ export default async function RootLayout({
       <body
         className={`${poppins.variable} ${jetbrainsMono.variable} flex min-h-screen flex-col bg-background font-sans text-on-background antialiased`}
       >
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');`}
+        </Script>
         <SmoothScroll />
         <Header servicios={enlacesServicios} />
         <main className="flex-1 pt-20">{children}</main>
         <Footer />
+        <WhatsAppFloat />
       </body>
     </html>
   )

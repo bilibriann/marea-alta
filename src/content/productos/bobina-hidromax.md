@@ -1,6 +1,8 @@
 ---
 nombre: HidroMax 60
 subtitulo: Toalla reutilizable, en bobina y en paquete
+meta_titulo: "HidroMax 60: Bobina y Paquete Reutilizable | Marea Alta"
+meta_descripcion: "Toalla absorbente industrial reutilizable y lavable en bobina (620 hojas) y paquete (20x28 y 23x29 cm) para alimentos, farmacia y laboratorios en Chile."
 galeria:
   - /images/productos/bobina-hidromax/01-bobina.webp
   - /images/productos/familia-hidromax.webp
